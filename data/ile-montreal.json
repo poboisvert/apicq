@@ -2,13 +2,13 @@
   "source": "https://apciq.ca/barometre-residentiel/statistiques-mensuelles/",
   "archive": "https://apciq.ca/barometre-residentiel/statistiques-mensuelles-archive/",
   "region": "Île de Montréal",
-  "generated_at": "2026-11-07T17:10:45.017546+00:00",
+  "generated_at": "2026-12-06T22:08:31.338513+00:00",
   "months": [
     {
       "year": 2019,
       "month": 8,
       "label": "Août 2019",
-      "url": "https://apciqca-152af.kxcdn.com/wp-content/uploads/sites/4/2019/09/201908-tableaux-web-mensuels-fr.pdf",
+      "url": "https://apciqca-152af.kxcdn.com/wp-content/uploads/2019/09/201908-tableaux-web-mensuels-fr.pdf",
       "pdf": "201908.pdf",
       "copropriete": {
         "ventes": 774,
@@ -1898,7 +1898,7 @@
       "year": 2024,
       "month": 3,
       "label": "Mars 2024",
-      "url": "https://apciqca-152af.kxcdn.com/wp-content/uploads/sites/4/2024/04/stats-202403-fr.pdf",
+      "url": "https://apciqca-152af.kxcdn.com/wp-content/uploads/2024/04/stats-202403-fr.pdf",
       "pdf": "202403.pdf",
       "copropriete": {
         "ventes": 852,
@@ -2668,7 +2668,7 @@
       "year": 2026,
       "month": 1,
       "label": "Janvier 2026",
-      "url": "https://apciqca-152af.kxcdn.com/wp-content/uploads/sites/4/2026/02/stats-202601-fr-1.pdf",
+      "url": "https://apciqca-152af.kxcdn.com/wp-content/uploads/2026/02/stats-202601-fr-1.pdf",
       "pdf": "202601.pdf",
       "copropriete": {
         "ventes": 493,
@@ -2703,7 +2703,7 @@
       "year": 2026,
       "month": 2,
       "label": "Février 2026",
-      "url": "https://comapciqca-152af.kxcdn.com/fsmi-stats/mensuelles/2026/stats-202602.pdf",
+      "url": "https://com.apciq.ca/fsmi-stats/mensuelles/2026/stats-202602.pdf",
       "pdf": "202602.pdf",
       "copropriete": {
         "ventes": 791,
@@ -2738,7 +2738,7 @@
       "year": 2026,
       "month": 3,
       "label": "Mars 2026",
-      "url": "https://comapciqca-152af.kxcdn.com/fsmi-stats/mensuelles/2026/stats-202603-fr.pdf",
+      "url": "https://com.apciq.ca/fsmi-stats/mensuelles/2026/stats-202603-fr.pdf",
       "pdf": "202603.pdf",
       "copropriete": {
         "ventes": 993,
@@ -2773,7 +2773,7 @@
       "year": 2026,
       "month": 4,
       "label": "Avril 2026",
-      "url": "https://comapciqca-152af.kxcdn.com/fsmi-stats/mensuelles/2026/stats-202604-fr.pdf",
+      "url": "https://com.apciq.ca/fsmi-stats/mensuelles/2026/stats-202604-fr.pdf",
       "pdf": "202604.pdf",
       "copropriete": {
         "ventes": 972,
@@ -2808,7 +2808,7 @@
       "year": 2026,
       "month": 5,
       "label": "Mai 2026",
-      "url": "https://comapciqca-152af.kxcdn.com/fsmi-stats/mensuelles/2026/stats-202605-fr.pdf",
+      "url": "https://com.apciq.ca/fsmi-stats/mensuelles/2026/stats-202605-fr.pdf",
       "pdf": "202605.pdf",
       "copropriete": {
         "ventes": 924,
@@ -2843,7 +2843,7 @@
       "year": 2026,
       "month": 6,
       "label": "Juin 2026",
-      "url": "https://comapciqca-152af.kxcdn.com/fsmi-stats/mensuelles/2026/stats-202606-fr.pdf",
+      "url": "https://com.apciq.ca/fsmi-stats/mensuelles/2026/stats-202606-fr.pdf",
       "pdf": "202606.pdf",
       "copropriete": {
         "ventes": 783,
@@ -2878,7 +2878,7 @@
       "year": 2026,
       "month": 7,
       "label": "Juillet 2026",
-      "url": "https://apciqca-152af.kxcdn.com/wp-content/uploads/sites/4/2026/08/stats-202607-fr-1.pdf",
+      "url": "https://apciqca-152af.kxcdn.com/wp-content/uploads/2026/08/stats-202607-fr-1.pdf",
       "pdf": "202607.pdf",
       "copropriete": {
         "ventes": 582,
@@ -2913,7 +2913,7 @@
       "year": 2026,
       "month": 8,
       "label": "Août 2026",
-      "url": "https://comapciqca-152af.kxcdn.com/fsmi-stats/mensuelles/2026/stats-202608-fr.pdf",
+      "url": "https://com.apciq.ca/fsmi-stats/mensuelles/2026/stats-202608-fr.pdf",
       "pdf": "202608.pdf",
       "copropriete": {
         "ventes": 562,
@@ -2948,7 +2948,7 @@
       "year": 2026,
       "month": 9,
       "label": "Septembre 2026",
-      "url": "https://comapciqca-152af.kxcdn.com/fsmi-stats/mensuelles/2026/stats-202609-fr.pdf",
+      "url": "https://com.apciq.ca/fsmi-stats/mensuelles/2026/stats-202609-fr.pdf",
       "pdf": "202609.pdf",
       "copropriete": {
         "ventes": 586,
@@ -2983,7 +2983,7 @@
       "year": 2026,
       "month": 10,
       "label": "Octobre 2026",
-      "url": "https://comapciqca-152af.kxcdn.com/fsmi-stats/mensuelles/2026/stats-202610-fr.pdf",
+      "url": "https://com.apciq.ca/fsmi-stats/mensuelles/2026/stats-202610-fr.pdf",
       "pdf": "202610.pdf",
       "copropriete": {
         "ventes": 604,
@@ -3012,6 +3012,41 @@
         "inscriptions_ytd": 1576,
         "prix_ytd": 907500,
         "jours_ytd": 51
+      }
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "label": "Novembre 2026",
+      "url": "https://com.apciq.ca/fsmi-stats/mensuelles/2026/stats-202611-fr.pdf",
+      "pdf": "202611.pdf",
+      "copropriete": {
+        "ventes": 546,
+        "inscriptions": 6903,
+        "prix": 459750,
+        "jours": 66,
+        "ventes_yoy": -24.0,
+        "inscriptions_yoy": 11.0,
+        "prix_yoy": -2.0,
+        "jours_delta": 7.0,
+        "ventes_ytd": 7823,
+        "inscriptions_ytd": 6619,
+        "prix_ytd": 480000,
+        "jours_ytd": 60
+      },
+      "plex": {
+        "ventes": 227,
+        "inscriptions": 1941,
+        "prix": 895000,
+        "jours": 46,
+        "ventes_yoy": -26.0,
+        "inscriptions_yoy": 33.0,
+        "prix_yoy": -1.0,
+        "jours_delta": null,
+        "ventes_ytd": 2551,
+        "inscriptions_ytd": 1608,
+        "prix_ytd": 904000,
+        "jours_ytd": 50
       }
     }
   ]
