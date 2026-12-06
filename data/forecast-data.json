@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T22:08:54.482227+00:00",
+  "generated_at": "2026-12-06T23:00:29.251480+00:00",
   "horizon_months": 9,
   "model": "RidgeCV + StandardScaler (sklearn)",
   "train_rule": "Fit Ridge on last calendar year plus the last 3 or 9 months of the origin year. Lags 1/2/3/12 still read earlier APCIQ months.",
@@ -71,15 +71,15 @@
             8017.0
           ],
           "prix": [
-            458500.0,
-            457500.0,
-            456500.0,
-            455500.0,
-            454500.0,
-            453500.0,
-            452500.0,
-            451500.0,
-            450500.0
+            459750.0,
+            459750.0,
+            459750.0,
+            459750.0,
+            459750.0,
+            459750.0,
+            459750.0,
+            459750.0,
+            459750.0
           ],
           "jours": [
             73.0,
@@ -117,15 +117,15 @@
             1926.0
           ],
           "prix": [
-            893000.0,
-            890500.0,
-            888500.0,
-            886500.0,
-            884000.0,
-            882000.0,
-            880000.0,
-            877500.0,
-            875500.0
+            895000.0,
+            895000.0,
+            895000.0,
+            895000.0,
+            895000.0,
+            895000.0,
+            895000.0,
+            895000.0,
+            895000.0
           ],
           "jours": [
             54.0,
@@ -211,15 +211,15 @@
             7582.0
           ],
           "prix": [
-            458500.0,
-            457500.0,
-            456500.0,
-            455500.0,
-            454500.0,
-            453500.0,
-            452500.0,
-            451500.0,
-            450500.0
+            459750.0,
+            459750.0,
+            459750.0,
+            459750.0,
+            459750.0,
+            459750.0,
+            459750.0,
+            459750.0,
+            459750.0
           ],
           "jours": [
             74.0,
@@ -257,15 +257,15 @@
             1857.0
           ],
           "prix": [
-            893000.0,
-            890500.0,
-            888500.0,
-            886500.0,
-            884000.0,
-            882000.0,
-            880000.0,
-            877500.0,
-            875500.0
+            895000.0,
+            895000.0,
+            895000.0,
+            895000.0,
+            895000.0,
+            895000.0,
+            895000.0,
+            895000.0,
+            895000.0
           ],
           "jours": [
             53.0,
@@ -321,15 +321,15 @@
         7582.0
       ],
       "prix": [
-        458500.0,
-        457500.0,
-        456500.0,
-        455500.0,
-        454500.0,
-        453500.0,
-        452500.0,
-        451500.0,
-        450500.0
+        459750.0,
+        459750.0,
+        459750.0,
+        459750.0,
+        459750.0,
+        459750.0,
+        459750.0,
+        459750.0,
+        459750.0
       ],
       "jours": [
         74.0,
@@ -367,15 +367,15 @@
         1857.0
       ],
       "prix": [
-        893000.0,
-        890500.0,
-        888500.0,
-        886500.0,
-        884000.0,
-        882000.0,
-        880000.0,
-        877500.0,
-        875500.0
+        895000.0,
+        895000.0,
+        895000.0,
+        895000.0,
+        895000.0,
+        895000.0,
+        895000.0,
+        895000.0,
+        895000.0
       ],
       "jours": [
         53.0,
@@ -613,7 +613,11 @@
             "lower": true
           }
         },
-        "reading": "Copropriété : avril ou mai 2026 plus faible qu’en 2025 — mauvais signe, le marché ralentit. Le prix médian tient encore ou monte : le volume précède le prix, mauvais signe pour la suite."
+        "latest_label": "nov. 2026",
+        "latest_prix_mom": -0.0759,
+        "latest_prix_yoy": -0.0176,
+        "price_followed": true,
+        "reading": "Copropriété : avril ou mai 2026 plus faible qu’en 2025 — le marché ralentit. Le prix de nov. 2026 a suivi le volume à la baisse. La prévision ne le relève pas au-dessus de ce mois."
       },
       "plex": {
         "comparable": true,
@@ -643,7 +647,11 @@
             "lower": true
           }
         },
-        "reading": "Plex (2-5) : avril ou mai 2026 plus faible qu’en 2025 — mauvais signe, le marché ralentit. Le prix médian tient encore ou monte : le volume précède le prix, mauvais signe pour la suite."
+        "latest_label": "nov. 2026",
+        "latest_prix_mom": 0.0056,
+        "latest_prix_yoy": -0.0056,
+        "price_followed": false,
+        "reading": "Plex (2-5) : avril ou mai 2026 plus faible qu’en 2025 — le marché ralentit. Le prix médian du printemps tient encore : le volume précède le prix. La prévision ne le relève pas au-dessus du dernier mois."
       }
     }
   }

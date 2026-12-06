@@ -303,6 +303,34 @@ def latest_spring(spring_years: dict[int, dict]) -> tuple[int | None, dict | Non
     return year, spring_years[year]
 
 
+def latest_price_move(rows: list[dict], category: str) -> dict:
+    """Latest print vs the previous month and vs a year earlier."""
+    priced = [row for row in rows if row[category].get("prix") is not None]
+    priced.sort(key=lambda row: (row["year"], row["month"]))
+    if not priced:
+        return {"price_followed": False}
+    last = priced[-1]
+    prev = priced[-2] if len(priced) > 1 else None
+    yoy_row = next(
+        (
+            row
+            for row in priced
+            if row["year"] == last["year"] - 1 and row["month"] == last["month"]
+        ),
+        None,
+    )
+    prix = float(last[category]["prix"])
+    mom = ratio_yoy(prix, None if prev is None else float(prev[category]["prix"]))
+    yoy = ratio_yoy(prix, None if yoy_row is None else float(yoy_row[category]["prix"]))
+    followed = (mom is not None and mom <= -0.02) or (yoy is not None and yoy <= -0.02)
+    return {
+        "latest_label": f"{MONTH_FR[last['month']]} {last['year']}",
+        "latest_prix_mom": None if mom is None else round(mom, 4),
+        "latest_prix_yoy": None if yoy is None else round(yoy, 4),
+        "price_followed": followed,
+    }
+
+
 def spring_reading(label: str, year: int, prior: int, signal: dict) -> str:
     if not signal.get("comparable"):
         return f"{label} : avril–mai {year} incomparable (mois manquant)."
@@ -311,21 +339,30 @@ def spring_reading(label: str, year: int, prior: int, signal: dict) -> str:
             f"{label} : avril et mai {year} ne sont pas plus faibles qu’en {prior}. "
             "Pas de signal de ralentissement printanier."
         )
-    if signal.get("price_lag"):
+    if signal.get("price_followed"):
+        when = signal.get("latest_label") or "le dernier mois"
         price = (
-            "Le prix médian tient encore ou monte : le volume précède le prix, "
-            "mauvais signe pour la suite."
+            f"Le prix de {when} a suivi le volume à la baisse. "
+            "La prévision ne le relève pas au-dessus de ce mois."
+        )
+    elif signal.get("price_lag"):
+        price = (
+            "Le prix médian du printemps tient encore : le volume précède le prix. "
+            "La prévision ne le relève pas au-dessus du dernier mois."
         )
     elif signal.get("prix_yoy") is not None and signal["prix_yoy"] < -0.02:
-        price = "Le prix médian recule aussi : le ralentissement est confirmé."
+        price = (
+            "Le prix médian du printemps recule aussi. "
+            "La prévision ne le relève pas au-dessus du dernier mois."
+        )
     else:
         price = (
-            "Le prix médian est à peu près stable : le ralentissement se lit "
-            "d’abord dans les ventes."
+            "Le prix médian du printemps est à peu près stable. "
+            "La prévision ne le relève pas au-dessus du dernier mois."
         )
     return (
         f"{label} : avril ou mai {year} plus faible qu’en {prior} — "
-        f"mauvais signe, le marché ralentit. {price}"
+        f"le marché ralentit. {price}"
     )
 
 
@@ -358,7 +395,11 @@ def apply_spring_bias(
     horizon: int,
     signal: dict | None,
 ) -> float:
-    """When last spring was weaker, cap a rebound and do not let prices keep rising."""
+    """When last spring was weaker, cap a ventes rebound and do not lift prices.
+
+    The price cap is the last print. A separate decay used to replace the ridge
+    in both windows with the same 1 000 $ staircase.
+    """
     if not signal or not signal.get("slow"):
         return pred
     ventes_yoy = signal.get("ventes_yoy")
@@ -372,11 +413,6 @@ def apply_spring_bias(
             pred = min(pred, float(same["ventes"]))
         return pred
     if field == "prix":
-        progress = (step + 1) / max(1, horizon)
-        prix_yoy = signal.get("prix_yoy")
-        if prix_yoy is None or prix_yoy >= -0.005:
-            ceiling = last * (1 + 0.25 * min(0.0, ventes_yoy) * progress)
-            return min(pred, last, ceiling)
         return min(pred, last)
     if field == "jours":
         return pred * (1 - 0.15 * min(0.0, ventes_yoy))
@@ -669,6 +705,7 @@ def run_forecast(
         if last_year is not None and latest is not None:
             result["spring"]["last_year"] = last_year
             result["spring"]["prior_year"] = prior_year
+            latest = {**latest, **latest_price_move(housing, category)}
             payload = {
                 **latest,
                 "reading": spring_reading(
@@ -734,6 +771,8 @@ def run_forecast(
                     pred = float(model.predict(X_one)[0])
                 pred = apply_spring_bias(field, pred, last_actual, month, step, horizon, latest)
                 pred = clip_forecast(field, pred, last_actual)
+                if field == "prix" and latest and latest.get("slow"):
+                    pred = min(pred, float(last_actual))
                 rolling[key] = pred
                 preds.append(pred)
             result["forecast"][category][field] = preds
